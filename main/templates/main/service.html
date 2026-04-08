@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+    <!-- Header Start -->
+    <div class="container-fluid page-header">
+        <div class="container">
+            <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+                <h3 class="display-4 text-white text-uppercase">Services</h3>
+                <div class="d-inline-flex text-white">
+                    <p class="m-0 text-uppercase"><a class="text-white" href="">Home</a></p>
+                    <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                    <p class="m-0 text-uppercase">Services</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+<!-- Booking Form Section Below Carousel -->
+<div class="container-fluid booking-section py-5">
+    <div class="booking-card shadow-lg rounded-0 p-5">
+
+        <!-- Success Message -->
+        {% if messages %}
+            <div class="mb-4 text-center">
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show w-75 mx-auto" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Booking Form -->
+        <form method="POST" action="{% url 'index' %}">
+            {% csrf_token %}
+            <div class="row align-items-center g-3">
+
+                <!-- Destination -->
+                <div class="col-md-3">
+                    <select name="destination" class="booking-input" required>
+                        <option selected disabled>Choose Destination</option>
+                        {% for dest in destinations %}
+                            <option value="{{ dest.id }}">{{ dest.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Depart Date -->
+                <div class="col-md-3">
+                    <input type="date" name="depart_date" class="booking-input" required>
+                </div>
+
+                <!-- Return Date -->
+                <div class="col-md-3">
+                    <input type="date" name="return_date" class="booking-input" required>
+                </div>
+
+                <!-- Duration -->
+                <div class="col-md-3">
+                    <select name="duration" class="booking-input" required>
+                        <option selected disabled>Choose Duration</option>
+                        <option value="3 Days">3 Days</option>
+                        <option value="5 Days">5 Days</option>
+                        <option value="7 Days">7 Days</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row mt-4">
+                <div class="col-md-12 text-center">
+                    <button class="btn-book" type="submit">Book Now</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+    <!-- Booking End -->
+
+    <!-- Service Start -->
+<div class="services-section container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-5">
+            <h6 class="section-subtitle">Services</h6>
+            <h1 class="section-title">Tours & Travel Services</h1>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-item">
+                    <i class="fa fa-2x fa-route service-icon"></i>
+                    <h5 class="mb-2">Travel Guide</h5>
+                    <p>Expert local guides who help you explore iconic US landmarks and hidden gems with insider knowledge.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-item">
+                    <i class="fa fa-2x fa-ticket-alt service-icon"></i>
+                    <h5 class="mb-2">Ticket Booking</h5>
+                    <p>Convenient and affordable booking for flights, trains, and events across the United States.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="service-item">
+                    <i class="fa fa-2x fa-hotel service-icon"></i>
+                    <h5 class="mb-2">Hotel Booking</h5>
+                    <p>Wide selection of accommodations ranging from budget-friendly motels to luxury hotels nationwide.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- Service End -->
+
+    <!-- Packages Start -->
+<div class="container-fluid py-5" style="padding:0 !important;">
+    <div class="container pt-5 pb-3" style="padding:0 !important;">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-info text-uppercase" style="letter-spacing:5px !important;">Packages</h6>
+            <b><h1>Perfect Tour Packages</h1></b>
+        </div>
+
+        <!-- Carousel Wrapper -->
+        <div class="packages-slider-wrapper">
+
+            <div class="packages-slider">
+                <div class="packages-track">
+                    {% for package in packages %}
+                    <div class="package-card">
+                        <div class="package-item position-relative">
+                            {% if package.discount_percent > 0 %}
+                                <div class="discount-badge">{{ package.discount_percent }}% OFF</div>
+                            {% endif %}
+
+                            <img class="package-img" src="{{ package.image.url }}" alt="{{ package.title }}">
+
+                            <div class="p-4 d-flex flex-column justify-content-between h-100">
+                                <div>
+                                    <div class="d-flex justify-content-between mb-3 flex-wrap">
+                                        <small class="m-0"><i class="fa fa-map-marker-alt text-info mr-2"></i>{{ package.location }}</small>
+                                        <small class="m-0"><i class="fa fa-calendar-alt text-info mr-2"></i>{{ package.duration }}</small>
+                                        <small class="m-0"><i class="fa fa-flag text-info mr-2"></i>{{ package.country }}</small>
+                                    </div>
+                                    <a class="h5 text-decoration-none package-title" href="#">
+                                        {{ package.title|title }}
+                                    </a>
+                                </div>
+
+                                <!-- Pricing Section -->
+                                <div class="package-price-wrapper mt-3">
+                                    {% if package.discount_percent > 0 %}
+                                        <h6>${{ package.price }}</h6>
+                                        <h5>
+                                            ${{ package.discounted_price|floatformat:2 }}
+                                            <small>/person</small>
+                                        </h5>
+                                    {% else %}
+                                        <h5>
+                                            ${{ package.price }}
+                                            <small>/person</small>
+                                        </h5>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Booking Button -->
+                                <div class="mt-3">
+                                    <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    <!-- Duplicate for infinite scroll -->
+                    {% for package in packages %}
+                    <div class="package-card">
+                        <div class="package-item position-relative">
+                            {% if package.discount_percent > 0 %}
+                                <div class="discount-badge">{{ package.discount_percent }}% OFF</div>
+                            {% endif %}
+
+                            <img class="package-img" src="{{ package.image.url }}" alt="{{ package.title }}">
+
+                            <div class="p-4 d-flex flex-column justify-content-between h-100">
+                                <div>
+                                    <div class="d-flex justify-content-between mb-3 flex-wrap">
+                                        <small class="m-0"><i class="fa fa-map-marker-alt text-info mr-2"></i>{{ package.location }}</small>
+                                        <small class="m-0"><i class="fa fa-calendar-alt text-info mr-2"></i>{{ package.duration }}</small>
+                                        <small class="m-0"><i class="fa fa-flag text-info mr-2"></i>{{ package.country }}</small>
+                                    </div>
+                                    <a class="h5 text-decoration-none package-title" href="#">
+                                        {{ package.title|title }}
+                                    </a>
+                                </div>
+
+                                <div class="package-price-wrapper mt-3">
+                                    {% if package.discount_percent > 0 %}
+                                        <h6>${{ package.price }}</h6>
+                                        <h5>
+                                            ${{ package.discounted_price|floatformat:2 }}
+                                            <small>/person</small>
+                                        </h5>
+                                    {% else %}
+                                        <h5>
+                                            ${{ package.price }}
+                                            <small>/person</small>
+                                        </h5>
+                                    {% endif %}
+                                </div>
+
+                                <div class="mt-3">
+                                    <a href="{% url 'booking' %}" class="btn-book">Book Now</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Destination Start -->
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-info text-uppercase" style="letter-spacing: 5px;">Destinations</h6>
+            <b><h1>Explore Top Destinations</h1></b>
+        </div>
+        
+        <div class="row destination-row">
+            {% for destination in destinations %}
+            <div class="destination-col d-flex align-items-stretch">
+                <div class="destination-item position-relative overflow-hidden mb-2 w-100">
+                    <img class="img-fluid destination-img" src="{{ destination.image.url }}" alt="{{ destination.title }}">
+                    <a class="destination-overlay text-white text-decoration-none d-flex flex-column justify-content-center align-items-center"
+                       href="#">
+                        <h5 class="text-white">{{ destination.title }}</h5>
+                        <span>{{ destination.cities_count }} Trips</span>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">No destinations available right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+    <!-- Destination Start -->
+    
+    <!-- Features Section Start -->
+<div class="container-fluid features-section py-5">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="feature-card d-flex align-items-start p-4 h-100">
+                    <div class="feature-icon bg-danger text-white d-flex align-items-center justify-content-center me-3">
+                        <i class="fa fa-2x fa-money-check-alt"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h5 class="feature-title">Competitive Pricing</h5>
+                        <p class="feature-text">We offer unbeatable prices on tour packages across the USA without compromising on quality or experience.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="feature-card d-flex align-items-start p-4 h-100">
+                    <div class="feature-icon bg-info text-white d-flex align-items-center justify-content-center me-3">
+                        <i class="fa fa-2x fa-award"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h5 class="feature-title">Best Services</h5>
+                        <p class="feature-text">Our team ensures top-notch services for all your tour packages, making your travel experience memorable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="feature-card d-flex align-items-start p-4 h-100">
+                    <div class="feature-icon bg-primary text-white d-flex align-items-center justify-content-center me-3">
+                        <i class="fa fa-2x fa-globe"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h5 class="feature-title">Wide Coverage</h5>
+                        <p class="feature-text">From coast to coast, we connect you with top destinations and experiences across the country.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Features Section End -->
+    <!-- Service End -->
+{% endblock %}

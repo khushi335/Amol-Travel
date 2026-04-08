@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <!-- Header Start -->
+    <div class="container-fluid page-header">
+        <div class="container">
+            <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+                <h3 class="display-4 text-white text-uppercase">About</h3>
+                <div class="d-inline-flex text-white">
+                    <p class="m-0 text-uppercase"><a class="text-white" href="{% url 'index' %}">Home</a></p>
+                    <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                    <p class="m-0 text-uppercase">About</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Header End -->
+
+<!-- Booking Form Section Below Carousel -->
+<div class="container-fluid booking-section py-5">
+    <div class="booking-card shadow-lg rounded-0 p-5">
+
+        <!-- Success Message -->
+        {% if messages %}
+            <div class="mb-4 text-center">
+                {% for message in messages %}
+                    <div class="alert alert-success alert-dismissible fade show w-75 mx-auto" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <!-- Booking Form -->
+        <form method="POST" action="{% url 'index' %}">
+            {% csrf_token %}
+            <div class="row align-items-center g-3">
+
+                <!-- Destination -->
+                <div class="col-md-3">
+                    <select name="destination" class="booking-input" required>
+                        <option selected disabled>Choose Destination</option>
+                        {% for dest in destinations %}
+                            <option value="{{ dest.id }}">{{ dest.title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Depart Date -->
+                <div class="col-md-3">
+                    <input type="date" name="depart_date" class="booking-input" required>
+                </div>
+
+                <!-- Return Date -->
+                <div class="col-md-3">
+                    <input type="date" name="return_date" class="booking-input" required>
+                </div>
+
+                <!-- Duration -->
+                <div class="col-md-3">
+                    <select name="duration" class="booking-input" required>
+                        <option selected disabled>Choose Duration</option>
+                        <option value="3 Days">3 Days</option>
+                        <option value="5 Days">5 Days</option>
+                        <option value="7 Days">7 Days</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="row mt-4">
+                <div class="col-md-12 text-center">
+                    <button class="btn-book" type="submit">Book Now</button>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>
+    <!-- Booking End -->
+
+    <!-- About Start -->
+        <div class="container-fluid py-5">
+        <div class="container pt-5">
+            <div class="row">
+                <div class="col-lg-6" style="min-height: 500px;">
+                    <div class="position-relative h-100">
+                        <img class="position-absolute w-100 h-100" src="{% static 'img/banner8.jpg' %}" style="object-fit: cover;">
+                    </div>
+                </div>
+                <div class="col-lg-6 pt-5 pb-lg-5">
+                    <div class="about-text bg-white p-4 p-lg-5 my-lg-5">
+                        <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">About Us</h6>
+                        <!--<h1 class="mb-3">We Provide the Best Tour Packages Within Your Budget</h1>-->
+                        <!--<p>At Discover America Tours, we believe exploring the beauty of the USA should be affordable and hassle-free. That’s why we carefully design travel packages that suit every budget—whether you're looking for a quick city getaway or a comprehensive coast-to-coast adventure. Our team works closely with you to create memorable experiences without breaking the bank, making your dream vacation a reality.</p>-->
+                        <h1 class="mb-3">Travel Experts in Kenmore WA – Discover America Tours</h1>
+                        <p>At <strong>Discover America Tours</strong>, your trusted <strong>travel agency in Kenmore WA</strong>, we believe exploring the beauty of the USA should be affordable and hassle-free. Whether you’re searching for the <strong>best travel agent Kenmore WA</strong> or personalized service through <strong>Amol Travel Kenmore</strong>, our expert team is here to help. We design travel packages that fit every budget—whether you want a quick city getaway or a coast-to-coast adventure. Let us make your dream vacation a reality, without breaking the bank.</p>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <img class="img-fluid" src="{% static 'img/c0ba1fe3-07af-47b1-9b6e-20a956a549be-american_beauties_liberty.jpg' %}" alt="">
+                            </div>
+                            <div class="col-6">
+                                <img class="img-fluid" src="{% static 'img/about-2.jpg' %}" alt="">
+                            </div>
+                        </div>
+                        <a href="{% url 'booking' %}" class="btn btn-primary mt-1">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About End -->
+
+<!-- Hot Deals Section -->
+<section class="hot-deals-section">
+    <div class="hot-deals-bg"></div>
+    <div class="hot-deals-particles"></div>
+
+    <h2 class="hot-deals-title">Hot Deals</h2>
+
+    <div class="hot-deals-container">
+        <!-- Deal 1 -->
+        <a href="#img1" class="hot-deal-card">
+            <img src="{% static 'img/deal1.jpg' %}" alt="Deal 1">
+            <div class="hot-deal-overlay">Deal 1</div>
+        </a>
+        <!-- Deal 2 -->
+        <a href="#img2" class="hot-deal-card">
+            <img src="{% static 'img/deal2.jpg' %}" alt="Deal 2">
+            <div class="hot-deal-overlay">Deal 2</div>
+        </a>
+        <!-- Deal 3 -->
+        <a href="#img3" class="hot-deal-card">
+            <img src="{% static 'img/deal3.jpg' %}" alt="Deal 3">
+            <div class="hot-deal-overlay">Deal 3</div>
+        </a>
+        <!-- Deal 4 -->
+        <a href="#img4" class="hot-deal-card">
+            <img src="{% static 'img/deal4.jpg' %}" alt="Deal 4">
+            <div class="hot-deal-overlay">Deal 4</div>
+        </a>
+        <!-- Deal 5 -->
+        <a href="#img5" class="hot-deal-card">
+            <img src="{% static 'img/deal5.jpg' %}" alt="Deal 5">
+            <div class="hot-deal-overlay">Deal 5</div>
+        </a>
+        <!-- Deal 6 -->
+        <a href="#img6" class="hot-deal-card">
+            <img src="{% static 'img/deal6.jpg' %}" alt="Deal 6">
+            <div class="hot-deal-overlay">Deal 6</div>
+        </a>
+    </div>
+</section>
+
+<!-- Lightbox Modals (CSS only) -->
+<div class="lightbox" id="img1">
+    <a href="#" class="close"></a>
+    <img src="{% static 'img/deal1.jpg' %}" alt="Deal 1">
+</div>
+<div class="lightbox" id="img2">
+    <a href="#" class="close"></a>
+    <img src="{% static 'img/deal2.jpg' %}" alt="Deal 2">
+</div>
+<div class="lightbox" id="img3">
+    <a href="#" class="close"></a>
+    <img src="{% static 'img/deal3.jpg' %}" alt="Deal 3">
+</div>
+<div class="lightbox" id="img4">
+    <a href="#" class="close"></a>
+    <img src="{% static 'img/deal4.jpg' %}" alt="Deal 4">
+</div>
+<div class="lightbox" id="img5">
+    <a href="#" class="close"></a>
+    <img src="{% static 'img/deal5.jpg' %}" alt="Deal 5">
+</div>
+<div class="lightbox" id="img6">
+    <a href="#" class="close"></a>
+    <img src="{% static 'img/deal6.jpg' %}" alt="Deal 6">
+</div>
+
+
+{% endblock %}

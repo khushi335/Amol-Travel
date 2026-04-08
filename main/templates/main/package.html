@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Packages</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="{% url 'index' %}">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Packages</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+
+<!-- Packages Section -->
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Packages</h6>
+            <h1>Perfect Tour Packages</h1>
+        </div>
+        <div class="row">
+            {% for package in packages %}
+            <div class="col-lg-4 col-md-6 mb-4 d-flex align-items-stretch">
+                <div class="package-item bg-white mb-2 w-100">
+                    <img class="img-fluid package-img" src="{{ package.image.url }}" alt="{{ package.title }}">
+                    <div class="p-4 d-flex flex-column justify-content-between h-100">
+                        <div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>{{ package.location }}</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>{{ package.duration }}</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>{{ package.persons }} Persons</small>
+                            </div>
+                            <a class="h5 text-decoration-none" href="#">{{ package.title }}</a>
+                        </div>
+                        <div class="border-top mt-4 pt-4 d-flex justify-content-between">
+                            <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>{{ package.rating }} <small>({{ package.reviews }})</small></h6>
+                            <h5 class="m-0">${{ package.price }}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">No packages available right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Packages End -->
+
+<!-- Destination Section -->
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Destinations</h6>
+            <h1>Explore Top Destinations</h1>
+        </div>
+        <div class="row">
+            {% for destination in destinations %}
+            <div class="col-lg-4 col-md-6 mb-4 d-flex align-items-stretch">
+                <div class="destination-item position-relative overflow-hidden mb-2 w-100">
+                    <img class="img-fluid destination-img" src="{{ destination.image.url }}" alt="{{ destination.title }}">
+                    <a class="destination-overlay text-white text-decoration-none d-flex flex-column justify-content-center align-items-center"
+                       href="#">
+                        <h5 class="text-white">{{ destination.title }}</h5>
+                        <span>{{ destination.cities_count }} Cities</span>
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">No destinations available right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- Destination End -->
+{% endblock %}

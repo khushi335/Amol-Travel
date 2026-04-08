@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{% static 'css/booking.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="booking-fullpage">
+
+    <!-- Background Image -->
+    <div class="booking-bg">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" alt="Travel Background">
+    </div>    
+
+    <!-- Form Overlay -->
+    <div class="booking-form-overlay">
+
+        <h2 class="booking-title">Book Your Trip</h2>
+
+        <!-- Progress Bar -->
+        <div class="booking-progress">
+            <div class="step-indicator active" data-step="1">1</div>
+            <div class="step-indicator" data-step="2">2</div>
+            <div class="step-indicator" data-step="3">3</div>
+        </div>
+
+        <form id="booking-form" class="booking-form" method="POST">
+            {% csrf_token %}
+
+            <div class="form-steps">
+
+                <!-- Step 1: Trip Details -->
+                <div class="form-step active" data-step="1">
+                    <label for="id_trip_type">Trip Type</label>
+                    {{ form.trip_type }}
+
+                    <label for="id_journey_type">Journey Type</label>
+                    {{ form.journey_type }}
+
+                    <label for="id_passengers_adults">Adults</label>
+                    {{ form.passengers_adults }}
+
+                    <label for="id_passengers_children">Children</label>
+                    {{ form.passengers_children }}
+
+                    <label for="id_passengers_infants">Infants</label>
+                    {{ form.passengers_infants }}
+
+                    <label for="id_travel_class">Travel Class</label>
+                    {{ form.travel_class }}
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn btn-next">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Flight Legs -->
+                <div class="form-step" data-step="2">
+                    <div id="flight-legs">
+                        {{ formset.management_form }}
+                        {% for leg_form in formset %}
+                        <div class="flight-leg">
+                            {{ leg_form.as_p }}
+                            <button type="button" class="remove-leg">×</button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <button type="button" id="add-leg" class="btn btn-add-leg">Add Another Leg</button>
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn btn-prev">← Previous</button>
+                        <button type="button" class="btn btn-next">Next →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Payment -->
+                <div class="form-step" data-step="3">
+                    <p>Total: <strong id="total-amount">$0.00</strong></p>
+                    <div id="paypal-button-container"></div>
+
+                    <div class="step-navigation">
+                        <button type="button" class="btn btn-prev">← Previous</button>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{% static 'js/booking.js' %}"></script>
+<script src="https://www.paypal.com/sdk/js?client-id={{ PAYPAL_CLIENT_ID }}&currency=USD"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_API_KEY }}&libraries=places"></script>
+{% endblock %}

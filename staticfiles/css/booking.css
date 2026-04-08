@@ -1,0 +1,174 @@
+/* booking.css */
+
+/* Full-page layout */
+.booking-fullpage {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    color: #293039;
+}
+
+/* Background Image */
+.booking-bg img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    filter: brightness(0.65);
+}
+
+/* Form overlay */
+.booking-form-overlay {
+    position: relative;
+    max-width: 700px;
+    margin: 50px auto;
+    background: rgba(234, 224, 220, 0.95);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Title */
+.booking-title {
+    text-align: center;
+    font-size: 2em;
+    color: #731211;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Progress Bar */
+.booking-progress {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+.step-indicator {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    background: #A4B5C3;
+    border-radius: 50%;
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.step-indicator.active {
+    background: #997A80;
+}
+.step-indicator.completed {
+    background: #731211;
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+.form-step.active {
+    display: block;
+}
+
+/* Inputs */
+.booking-form label {
+    font-weight: 500;
+    display: block;
+    margin-top: 15px;
+}
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* Flight legs */
+.flight-leg {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    background: #fff;
+    position: relative;
+}
+.remove-leg {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #731211;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.remove-leg:hover {
+    background: #997A80;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 25px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: 0.3s;
+}
+.btn-next, .btn-add-leg {
+    background: #997A80;
+    color: #fff;
+}
+.btn-next:hover, .btn-add-leg:hover {
+    background: #731211;
+}
+.btn-prev {
+    background: #ccc;
+    color: #293039;
+}
+.btn-prev:hover {
+    background: #aaa;
+}
+
+/* Total Amount */
+#total-amount {
+    font-size: 1.5em;
+    color: #731211;
+    font-weight: bold;
+}
+
+/* PayPal container */
+#paypal-button-container {
+    margin-top: 20px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .booking-form-overlay {
+        padding: 20px;
+        margin: 30px 10px;
+    }
+    .booking-title {
+        font-size: 1.7em;
+    }
+}
